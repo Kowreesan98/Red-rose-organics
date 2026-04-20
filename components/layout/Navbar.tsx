@@ -36,11 +36,15 @@ export default function Navbar() {
       variants={navbarVariants}
       initial="hidden"
       animate="visible"
-      className="fixed top-0 w-full z-50 backdrop-blur-xl bg-brand-900/75 transition-all duration-500 border-b border-white/10"
+      className={`fixed top-0 z-50 w-full transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        scrolled
+          ? 'bg-brand-900/85 backdrop-blur-xl shadow-lg border-b border-white/10'
+          : 'bg-gradient-to-b from-brand-900/95 to-brand-900/50 backdrop-blur-sm border-b border-transparent'
+      }`}
     >
       <div
-        className={`mx-auto flex items-center justify-between transition-all duration-500 px-4 ${
-          scrolled ? 'max-w-4xl py-3' : 'max-w-none px-6 lg:px-16 py-5'
+        className={`mx-auto flex w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-16 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          scrolled ? 'h-16' : 'h-24'
         }`}
       >
         <Link href="/" className="flex items-center gap-2.5 group">
